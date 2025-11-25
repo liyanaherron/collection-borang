@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Borang Yana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset dan base styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      width: 100%;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+    }
+
+    header h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #3498db, #2c3e50);
+      border-radius: 2px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #5a6c7d;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      background-color: rgba(255, 255, 255, 0.7);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Grid untuk button borang */
+    .buttons-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 180px;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 500;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .button i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .button:hover i {
+      transform: scale(1.2);
+    }
+
+    /* Warna button */
+    .borang1 { 
+      background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    }
+    .borang2 { 
+      background: linear-gradient(135deg, #2196F3, #1565C0);
+    }
+    .borang3 { 
+      background: linear-gradient(135deg, #FF9800, #EF6C00);
+    }
+    .borang4 { 
+      background: linear-gradient(135deg, #9C27B0, #6A1B9A);
+    }
+    .borang5 { 
+      background: linear-gradient(135deg, #f44336, #C62828);
+    }
+
+    /* Hover effect */
+    .borang1:hover { background: linear-gradient(135deg, #43A047, #1B5E20); }
+    .borang2:hover { background: linear-gradient(135deg, #1E88E5, #0D47A1); }
+    .borang3:hover { background: linear-gradient(135deg, #FB8C00, #E65100); }
+    .borang4:hover { background: linear-gradient(135deg, #8E24AA, #4A148C); }
+    .borang5:hover { background: linear-gradient(135deg, #E53935, #B71C1C); }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      header p {
+        font-size: 1rem;
+      }
+      
+      .button {
+        width: 160px;
+        height: 160px;
+        font-size: 16px;
+      }
+      
+      .button i {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { 
+        padding: 20px 10px; 
+      }
+      
+      header {
+        margin-bottom: 30px;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .button-row {
+        gap: 15px;
+      }
+      
+      .button {
+        width: 140px;
+        height: 140px;
+        font-size: 15px;
+        padding: 15px;
+      }
+      
+      .button i {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .button-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .button {
+        width: 200px;
+        height: 80px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding-left: 25px;
+      }
+      
+      .button i {
+        margin-bottom: 0;
+        margin-right: 15px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sila Pilih Borang untuk Diisi</h1>
+      <p>*Semua borang boleh diakses terus di browser, tiada download diperlukan.*</p>
+    </header>
+
+    <div class="buttons-container">
+      <div class="button-row top-row">
+        <a href="#" class="button borang1" target="_blank">
+          <i class="fas fa-file-alt"></i>
+          Borang 1
+        </a>
+        <a href="#" class="button borang2" target="_blank">
+          <i class="fas fa-file-contract"></i>
+          Borang 2
+        </a>
+        <a href="#" class="button borang3" target="_blank">
+          <i class="fas fa-file-signature"></i>
+          Borang 3
+        </a>
+      </div>
+
+      <div class="button-row bottom-row">
+        <a href="#" class="button borang4" target="_blank">
+          <i class="fas fa-file-medical"></i>
+          Borang 4
+        </a>
+        <a href="#" class="button borang5" target="_blank">
+          <i class="fas fa-file-invoice"></i>
+          Borang 5
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2025 Company. Semua hak cipta terpelihara.
+    </footer>
+  </div>
+</body>
+</html>
